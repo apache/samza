@@ -49,7 +49,7 @@ abstract public class BaseReadWriteUpdateTable<K, V, U> implements ReadWriteUpda
    * @param tableId Id of the table
    */
   public BaseReadWriteUpdateTable(String tableId) {
-    Preconditions.checkArgument(tableId != null & !tableId.isEmpty(),
+    Preconditions.checkArgument(tableId != null && !tableId.isEmpty(),
         String.format("Invalid table Id: %s", tableId));
     this.tableId = tableId;
     this.logger = LoggerFactory.getLogger(getClass().getName() + "." + tableId);
@@ -76,3 +76,4 @@ abstract public class BaseReadWriteUpdateTable<K, V, U> implements ReadWriteUpda
     CompletableFuture<T> apply();
   }
 }
+
