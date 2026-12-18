@@ -55,11 +55,10 @@ public class PropertiesConfigLoader implements ConfigLoader {
   @Override
   public Config getConfig() {
     try {
-      InputStream in = new FileInputStream(path);
       Properties props = new Properties();
-
-      props.load(in);
-      in.close();
+      try (InputStream in = new FileInputStream(path)) {
+        props.load(in);
+      }
 
       LOG.debug("got config {} from path {}", props, path);
 
