@@ -225,12 +225,13 @@ public class DirDiffUtil {
           return true;
         } else {
           try {
-            FileInputStream fis = new FileInputStream(localFile);
-            CheckedInputStream cis = new CheckedInputStream(fis, new CRC32());
-            byte[] buffer = new byte[8 * 1024]; // 8 KB
-            while (cis.read(buffer, 0, buffer.length) >= 0) { }
-            long localFileChecksum = cis.getChecksum().getValue();
-            cis.close();
+            long localFileChecksum;
+            try (CheckedInputStream cis =
+                new CheckedInputStream(new FileInputStream(localFile), new CRC32())) {
+              byte[] buffer = new byte[8 * 1024]; // 8 KB
+              while (cis.read(buffer, 0, buffer.length) >= 0) { }
+              localFileChecksum = cis.getChecksum().getValue();
+            }
 
             boolean areSameChecksum = localFileChecksum == remoteFile.getChecksum();
             if (!areSameChecksum) {
@@ -388,3 +389,4 @@ public class DirDiffUtil {
         '}';
   }
 }
+
