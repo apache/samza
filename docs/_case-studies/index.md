@@ -30,7 +30,7 @@ Explore the many use-cases of the Samza via our case-studies. For a complete lis
     {% endif %}
     <li>
       <a href="{{ company.url }}" title="{{ company.menu_title }}">
-        <span style="background-image: url('https://logo.clearbit.com/{{ company.study_domain }}?size=256');"></span>
+        <span style="background-image: url('https://img.replynodes.com/{{ company.study_domain }}?size=256');"></span>
       </a>
       <div class="study-detail">
         <a href="https://{{ company.study_domain }}" class="external-link" rel="nofollow">
