@@ -19,6 +19,8 @@
 
 package org.apache.samza.runtime;
 
+import java.util.Locale;
+
 /**
  * Operation to perform in the {@link ApplicationRunnerMain}
  */
@@ -28,7 +30,7 @@ public enum ApplicationRunnerOperation {
   private final String str;
 
   public static ApplicationRunnerOperation fromString(String string) {
-    return ApplicationRunnerOperation.valueOf(string.toUpperCase());
+    return ApplicationRunnerOperation.valueOf(string.toUpperCase(Locale.ROOT));
   }
 
   ApplicationRunnerOperation(String str) {
