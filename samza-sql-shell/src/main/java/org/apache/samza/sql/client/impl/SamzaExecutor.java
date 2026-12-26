@@ -379,7 +379,7 @@ public class SamzaExecutor implements SqlExecutor {
 
   private List<String> formatSqlStmts(List<String> statements) {
     return statements.stream().map(sql -> {
-      if (!sql.toLowerCase().startsWith("insert")) {
+      if (!sql.toLowerCase(Locale.ROOT).startsWith("insert")) {
         String formattedSql = String.format("insert into log.outputStream %s", sql);
         LOG.debug("Sql formatted. ", sql, formattedSql);
         return formattedSql;
@@ -395,7 +395,7 @@ public class SamzaExecutor implements SqlExecutor {
       if (sql.isEmpty()) {
         continue;
       }
-      if (!sql.toLowerCase().startsWith("insert")) {
+      if (!sql.toLowerCase(Locale.ROOT).startsWith("insert")) {
         nonSubmittedStmts.add(sql);
       } else {
         submittedStmts.add(sql);
